@@ -9,27 +9,13 @@
    Each is registered as a regular face (400). If the TTF files are
    variable fonts or you have separate weight files, we can refine this. */
 
-@font-face {
-    font-family: "Vazirmatn";
-    src: url("assets/Vazirmatn.ttf") format("truetype");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
+/* 1. Local typography */
 
 @font-face {
-    font-family: "Nunito";
-    src: url("assets/Nunito.ttf") format("truetype");
-    font-weight: 400;
+    font-family: "Yekanbakh";
+    src: url("assets/Yekanbakh.ttf") format("truetype");
     font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Fredoka";
-    src: url("assets/Fredoka.ttf") format("truetype");
     font-weight: 400;
-    font-style: normal;
     font-display: swap;
 }
 
@@ -54,8 +40,8 @@
     --color-background: #F6F8FA;
     --color-surface: #FFFFFF;
 
-    --font-persian: "Vazirmatn", Tahoma, Arial, sans-serif;
-    --font-english: "Nunito", Arial, sans-serif;
+    --font-persian: "Yekanbakh", Tahoma, Arial, sans-serif;
+    --font-english: "Yekanbakh", Arial, sans-serif;
 
     --container-width: 1160px;
     --header-height: 82px;
@@ -915,4 +901,104 @@ button:focus-visible {
 }
 
 
+/* =========================================================
+   NOJACO — Typography and business model refinements
+   ========================================================= */
 
+/* Global typography */
+
+body {
+    font-family: var(--font-persian);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.95;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* Persian headings */
+
+h1,
+h2,
+h3,
+.logo {
+    letter-spacing: normal;
+}
+
+.logo,
+.hero h1,
+.section-heading h2,
+.main-navigation a,
+strong {
+    font-weight: 700;
+}
+
+.hero h1,
+.section-heading h2,
+.business-card h3 {
+    text-wrap: balance;
+    line-height: 1.5;
+}
+
+/* Navigation */
+
+.main-navigation {
+    flex-wrap: wrap;
+    row-gap: 4px;
+}
+
+.main-navigation a {
+    font-size: 0.9375rem;
+}
+
+/* Main text */
+
+.hero-content p,
+.section-heading p,
+.about-description p,
+.business-card p,
+.contact-content p {
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    line-height: 1.95;
+}
+
+/* Business model images */
+
+.business-card-image {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 1.25rem;
+}
+
+.business-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Business model headings */
+
+.business-card h3 {
+    font-size: clamp(1.25rem, 1rem + 0.55vw, 1.5rem);
+    margin-bottom: 0.625rem;
+}
+
+/* Highlight NojaMarket and its 20 product categories */
+
+.business-card strong {
+    color: var(--color-accent-dark);
+    font-weight: 700;
+}
+
+/* Subsidiary descriptions */
+
+.ecosystem-card p,
+.ecosystem-card a {
+    font-size: 0.9375rem;
+}
